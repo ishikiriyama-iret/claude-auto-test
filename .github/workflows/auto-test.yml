@@ -62,7 +62,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 'src/**/*.test.ts'
+          echo "::group::Claude による変更"
+          git status --short
+          git diff --stat
+          echo "::endgroup::"
+          # テストファイル（新規・変更）のみをステージする。ソース本体の変更は commit しない
+          git ls-files --modified --others --exclude-standard -- 'src/*.test.ts' | xargs -r git add --
           if git diff --cached --quiet; then
             echo "追加・変更されたテストはありません"
             exit 0
