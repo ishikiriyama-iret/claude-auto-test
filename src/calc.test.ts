@@ -2,7 +2,7 @@ import { add, subtract, multiply, divide, clamp } from "./calc";
 
 describe("add", () => {
   it("2つの数を足す", () => {
-    expect(add(1, 2)).toBe(4); // CI 確認用にわざと失敗させる（本当は 3）
+    expect(add(1, 2)).toBe(3);
   });
 
   it("負数・0を扱える", () => {
