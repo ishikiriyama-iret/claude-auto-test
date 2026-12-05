@@ -36,6 +36,18 @@ describe("truncate", () => {
     expect(truncate("hello", 0)).toBe("");
   });
 
+  it("maxLength が suffix 長+1 の境界でも切り詰められる", () => {
+    expect(truncate("hello", 4)).toBe("h...");
+  });
+
+  it("空の suffix を指定できる", () => {
+    expect(truncate("hello world", 5, "")).toBe("hello");
+  });
+
+  it("空文字は maxLength 0 でも空文字を返す", () => {
+    expect(truncate("", 0)).toBe("");
+  });
+
   it("maxLength が負なら例外を投げる", () => {
     expect(() => truncate("hello", -1)).toThrow("maxLength must be non-negative");
   });
@@ -52,6 +64,15 @@ describe("isPalindrome", () => {
 
   it("大文字小文字・記号・空白を無視する", () => {
     expect(isPalindrome("A man, a plan, a canal: Panama")).toBe(true);
+  });
+
+  it("英数字を含まない文字列は true", () => {
+    expect(isPalindrome("!?,. ")).toBe(true);
+  });
+
+  it("数字を含む回文を判定できる", () => {
+    expect(isPalindrome("12321")).toBe(true);
+    expect(isPalindrome("12345")).toBe(false);
   });
 
   it("空文字・1文字は true", () => {
